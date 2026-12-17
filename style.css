@@ -1,0 +1,1337 @@
+/* =====================================
+   SHOPEASE AUTHENTICATION DESIGN
+===================================== */
+
+.auth-page {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #263238;
+    background: #f5f7fb;
+}
+
+/* HEADER */
+
+.auth-page .auth-header {
+    background: #17232d;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.auth-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    background: #ff9800;
+    color: white;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.auth-page .back-home {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.auth-page .back-home:hover {
+    color: #ff9800;
+}
+
+/* MAIN SECTION */
+
+.auth-main {
+    min-height: 570px;
+    padding: 70px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    background: linear-gradient(135deg, #eaf0f8, #fff7e9);
+}
+
+/* INTRO CONTENT */
+
+.auth-intro {
+    max-width: 530px;
+}
+
+.welcome-tag {
+    display: inline-block;
+    color: #e88700;
+    background: #fff0d9;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.auth-intro h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 22px 0;
+    color: #17232d;
+}
+
+.auth-intro h1 span {
+    color: #f39a0b;
+}
+
+.auth-intro p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #64717b;
+}
+
+.benefits {
+    margin-top: 30px;
+    display: grid;
+    gap: 15px;
+    color: #34434d;
+    font-weight: 600;
+}
+
+/* LOGIN CARD */
+
+.auth-card {
+    width: 100%;
+    max-width: 390px;
+    background: white;
+    padding: 38px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(30, 45, 60, 0.12);
+    box-sizing: border-box;
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-heading h2 {
+    color: #17232d;
+    font-size: 27px;
+    margin: 12px 0 8px;
+}
+
+.auth-heading p {
+    color: #87919a;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* FORM INPUTS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #34434d;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+    box-sizing: border-box;
+    border: 1px solid #dce2e8;
+    border-radius: 9px;
+    background: #fafbfc;
+    color: #263238;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #ff9800;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #a5adb5;
+}
+
+/* BUTTON */
+
+.auth-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #ffad24, #f28c00);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.auth-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(242, 140, 0, 0.25);
+}
+
+.auth-button:active {
+    transform: scale(0.98);
+}
+
+/* REGISTER LINK */
+
+.auth-divider {
+    text-align: center;
+    margin: 25px 0 18px;
+    color: #9ba4ac;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.register-link {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border: 1px solid #ff9800;
+    border-radius: 9px;
+    color: #e88700;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.register-link:hover {
+    background: #fff5e6;
+}
+
+/* REGISTRATION SECTION */
+
+.register-section {
+    padding: 75px 20px;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 12px 40px rgba(30, 45, 60, 0.09);
+}
+
+.register-note {
+    margin-top: 22px;
+    color: #929ca5;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* FOOTER */
+
+.auth-footer {
+    background: #17232d;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.auth-footer h2 {
+    color: #ff9800;
+    margin: 0 0 10px;
+}
+
+.auth-footer p {
+    color: #c3cbd1;
+    font-size: 14px;
+}
+
+.auth-footer .copyright {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #394650;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .auth-main {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 20px;
+        gap: 40px;
+    }
+
+    .auth-intro h1 {
+        font-size: 38px;
+    }
+
+    .auth-intro {
+        max-width: 600px;
+    }
+
+    .benefits {
+        justify-content: center;
+    }
+
+    .auth-card {
+        max-width: 450px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .auth-page .auth-header {
+        padding: 15px 18px;
+    }
+
+    .auth-page .brand {
+        font-size: 22px;
+    }
+
+    .auth-page .back-home {
+        font-size: 12px;
+    }
+
+    .auth-intro h1 {
+        font-size: 32px;
+    }
+
+    .auth-card,
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .register-section {
+        padding: 45px 15px;
+    }
+}
+
+/* =====================================
+   SHOPEASE - AUTHENTICATION PAGE
+===================================== */
+
+.auth-page {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #202938;
+}
+
+/* Header */
+
+.auth-page .auth-header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e8eaf0;
+}
+
+.auth-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #202938;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.auth-page .brand-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #ff9800;
+    color: white;
+    border-radius: 10px;
+}
+
+.auth-page .back-home {
+    text-decoration: none;
+    color: #46546a;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.auth-page .back-home:hover {
+    color: #ff9800;
+}
+
+/* Main Section */
+
+.auth-page .auth-main {
+    min-height: 570px;
+    padding: 70px 10%;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    align-items: center;
+    gap: 70px;
+    background:
+        radial-gradient(circle at 15% 20%, #fff0d6, transparent 35%),
+        #f5f7fb;
+}
+
+/* Introduction */
+
+.auth-page .welcome-tag {
+    display: inline-block;
+    color: #ed8b00;
+    background: #fff0d6;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.auth-page .auth-intro h1 {
+    margin: 22px 0;
+    font-size: 48px;
+    line-height: 1.2;
+    color: #202938;
+}
+
+.auth-page .auth-intro h1 span {
+    color: #ff9800;
+}
+
+.auth-page .auth-intro p {
+    max-width: 460px;
+    color: #667085;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.auth-page .benefits {
+    margin-top: 30px;
+    display: grid;
+    gap: 15px;
+    color: #344054;
+    font-weight: 600;
+}
+
+.auth-page .benefits div::first-letter {
+    color: #16a36a;
+}
+
+/* Login Card */
+
+.auth-page .auth-card,
+.auth-page .register-card {
+    background: #ffffff;
+    padding: 38px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(20, 35, 60, 0.09);
+    border: 1px solid #edf0f5;
+}
+
+.auth-page .auth-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-page .auth-heading h2 {
+    margin: 12px 0 8px;
+    font-size: 27px;
+    color: #202938;
+}
+
+.auth-page .auth-heading p {
+    margin: 0;
+    color: #7a8494;
+    font-size: 14px;
+}
+
+/* Form Fields */
+
+.auth-page .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-page .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.auth-page .form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #dce1e9;
+    border-radius: 9px;
+    outline: none;
+    background: #fbfcfe;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.auth-page .form-group input:focus {
+    border-color: #ff9800;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.12);
+}
+
+.auth-page .form-group input::placeholder {
+    color: #a5adba;
+}
+
+/* Buttons */
+
+.auth-page .auth-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #ffad22, #ff8c00);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-page .auth-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 152, 0, 0.28);
+}
+
+/* Divider */
+
+.auth-page .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+    color: #98a2b3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.auth-page .auth-divider::before,
+.auth-page .auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e8ebf0;
+}
+
+.auth-page .register-link {
+    display: block;
+    padding: 13px;
+    text-align: center;
+    text-decoration: none;
+    color: #ed8b00;
+    border: 1px solid #ffbd59;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.auth-page .register-link:hover {
+    background: #fff5e5;
+}
+
+/* Registration Section */
+
+.auth-page .register-section {
+    padding: 80px 20px;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-page .register-card {
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+}
+
+.auth-page .register-note {
+    margin-top: 22px;
+    color: #98a2b3;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* Footer */
+
+.auth-page .auth-footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #202938;
+    color: #ffffff;
+}
+
+.auth-page .auth-footer h2 {
+    margin: 0 0 10px;
+    color: #ffad22;
+}
+
+.auth-page .auth-footer p {
+    color: #c4cbd5;
+    font-size: 14px;
+}
+
+.auth-page .auth-footer .copyright {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #3b4555;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .auth-page .auth-main {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 55px 7%;
+    }
+
+    .auth-page .auth-intro {
+        text-align: center;
+    }
+
+    .auth-page .auth-intro p {
+        margin: auto;
+    }
+
+    .auth-page .benefits {
+        justify-content: center;
+    }
+
+    .auth-page .auth-card {
+        width: 100%;
+        max-width: 480px;
+        box-sizing: border-box;
+        margin: auto;
+    }
+}
+
+@media (max-width: 500px) {
+    .auth-page .auth-header {
+        padding: 0 5%;
+    }
+
+    .auth-page .brand {
+        font-size: 20px;
+    }
+
+    .auth-page .auth-intro h1 {
+        font-size: 34px;
+    }
+
+    .auth-page .auth-card,
+    .auth-page .register-card {
+        padding: 25px 20px;
+    }
+
+    .auth-page .back-home {
+        font-size: 13px;
+    }
+}
+
+/* =====================================
+   SHOPEASE - MAIN STORE DESIGN
+===================================== */
+
+body:not(.auth-page) {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #263238;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    min-height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #17232d;
+    color: white;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+    margin: 0;
+    color: #ff9800;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff9800;
+}
+
+.cart {
+    background: #263640;
+    padding: 11px 18px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 350px;
+    padding: 70px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #17232d, #344955);
+}
+
+.hero h2 {
+    font-size: 44px;
+    margin: 0 0 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #dce3e8;
+    margin-bottom: 30px;
+}
+
+.shop-button {
+    padding: 15px 32px;
+    background: #ff9800;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.shop-button:hover {
+    background: #e88700;
+    transform: translateY(-3px);
+}
+
+/* PRODUCTS */
+
+.products-section {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.products-section>h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+}
+
+.product-card {
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+    width: 100%;
+    max-width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product-card h3 {
+    margin: 18px 0 10px;
+    font-size: 19px;
+}
+
+.product-card p {
+    color: #e88700;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.product-card button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #ff9800;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-card button:hover {
+    background: #e88700;
+}
+
+/* SHOPPING CART */
+
+.cart-section {
+    padding: 60px 7%;
+    background: #edf0f5;
+    text-align: center;
+}
+
+.cart-section h2 {
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+#cart-items {
+    max-width: 850px;
+    margin: auto;
+}
+
+.cart-item {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.cart-item h3 {
+    margin-top: 0;
+}
+
+.cart-item p {
+    color: #52606d;
+}
+
+.cart-item button {
+    margin: 5px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #263640;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-item button:hover {
+    background: #ff9800;
+}
+
+.cart-item span {
+    display: inline-block;
+    min-width: 25px;
+    font-weight: 700;
+}
+
+.cart-total {
+    margin-top: 30px;
+    font-size: 22px;
+    color: #17232d;
+}
+
+/* FOOTER */
+
+body:not(.auth-page) footer {
+    padding: 25px;
+    background: #17232d;
+    color: white;
+    text-align: center;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 18px;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .products-section,
+    .cart-section {
+        padding: 45px 18px;
+    }
+}
+
+/* USER PROFILE SECTION */
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-weight: 600;
+}
+
+#logout-btn {
+    background: #ff4757;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#logout-btn:hover {
+    background: #e84118;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .user-section {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* PRODUCT SEARCH AND FILTER */
+
+.product-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px auto;
+    flex-wrap: wrap;
+}
+
+.product-controls input,
+.product-controls select {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.product-controls input {
+    width: 280px;
+}
+
+.product-controls input:focus,
+.product-controls select:focus {
+    border-color: #3498db;
+}
+
+/* =========================================
+   SHOPEASE - APPLE INSPIRED LUXURY THEME
+========================================= */
+
+body:not(.auth-page) {
+    background: #050505;
+    color: #f5f5f7;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+}
+
+/* NAVBAR */
+
+body:not(.auth-page) .navbar {
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: #ffffff;
+    letter-spacing: -1px;
+}
+
+.nav-links a {
+    color: #c7c7cc;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+.cart {
+    background: #1c1c1e;
+    border: 1px solid #38383a;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 480px;
+    padding: 80px 20px;
+    background:
+        radial-gradient(ellipse at center,
+            #252525 0%,
+            #111111 45%,
+            #050505 100%);
+}
+
+.hero h2 {
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 750;
+    letter-spacing: -2px;
+    color: #ffffff;
+}
+
+.hero p {
+    color: #a1a1a6;
+    font-size: 18px;
+}
+
+.shop-button {
+    background: #ffffff;
+    color: #111111;
+    border-radius: 30px;
+    padding: 15px 35px;
+    transition: 0.3s ease;
+}
+
+.shop-button:hover {
+    background: #d8d8d8;
+    color: #000000;
+    transform: translateY(-3px);
+}
+
+/* PRODUCTS */
+
+.products-section {
+    background: #050505;
+    padding: 85px 7%;
+}
+
+.products-section>h2 {
+    color: #f5f5f7;
+    font-size: 38px;
+    letter-spacing: -1px;
+}
+
+.product-container {
+    gap: 25px;
+}
+
+.product-card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: none;
+    transition: transform 0.4s ease,
+        border-color 0.4s ease,
+        background 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-9px);
+    background: #1c1c1c;
+    border-color: #666666;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 190px;
+    object-fit: contain;
+    border-radius: 12px;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.06);
+}
+
+.product-card h3 {
+    color: #ffffff;
+    font-size: 19px;
+}
+
+.product-card p {
+    color: #a1a1a6;
+    font-size: 19px;
+}
+
+.product-card button {
+    background: #ffffff;
+    color: #111111;
+    border-radius: 30px;
+    padding: 13px;
+    transition: 0.3s ease;
+}
+
+.product-card button:hover {
+    background: #d6d6d6;
+}
+
+/* SEARCH AND FILTER */
+
+.product-controls input,
+.product-controls select {
+    background: #171717;
+    color: #ffffff;
+    border: 1px solid #383838;
+    border-radius: 25px;
+    padding: 13px 18px;
+}
+
+.product-controls input::placeholder {
+    color: #888888;
+}
+
+.product-controls input:focus,
+.product-controls select:focus {
+    border-color: #ffffff;
+}
+
+/* CART */
+
+.cart-section {
+    background: #101010;
+    color: #ffffff;
+}
+
+.cart-section h2 {
+    color: #ffffff;
+}
+
+.cart-item {
+    background: #1b1b1b;
+    border: 1px solid #303030;
+    color: #ffffff;
+}
+
+.cart-item p {
+    color: #b5b5b5;
+}
+
+.cart-item button {
+    background: #333333;
+}
+
+.cart-item button:hover {
+    background: #ffffff;
+    color: #111111;
+}
+
+.cart-total {
+    color: #ffffff;
+}
+
+/* USER SECTION */
+
+.user-section {
+    color: #eeeeee;
+}
+
+#logout-btn {
+    background: #252525;
+    border: 1px solid #444444;
+    border-radius: 20px;
+}
+
+#logout-btn:hover {
+    background: #ffffff;
+    color: #111111;
+}
+
+/* FOOTER */
+
+body:not(.auth-page) footer {
+    background: #050505;
+    color: #999999;
+    border-top: 1px solid #222222;
+}
+
+/* SMOOTH SCROLL */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .hero {
+        min-height: 350px;
+        padding: 55px 18px;
+    }
+
+    .hero h2 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .products-section>h2 {
+        font-size: 29px;
+    }
+
+    .product-card {
+        padding: 20px;
+    }
+
+}
+
+/* =========================================
+   PRODUCT CARD BUTTON SPACING
+========================================= */
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card button {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 12px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.product-card button:first-of-type {
+    margin-top: 18px;
+}
+
+.product-card button:last-of-type {
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   SHOPEASE - STORE 3D PRODUCT VIEWER
+===================================== */
+
+.product-3d-viewer {
+    width: 100%;
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background: radial-gradient(circle,
+            #292929 0%,
+            #111111 100%);
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.product-3d-viewer:active {
+    cursor: grabbing;
+}
+
+/* =====================================
+   SHOPEASE - 3D PRODUCT VIEWER
+===================================== */
+
+.product-3d-viewer {
+    width: 100%;
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background: radial-gradient(circle, #292929 0%, #111111 100%);
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.product-3d-viewer:active {
+    cursor: grabbing;
+}
+
+.product-3d-viewer canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    outline: none;
+}
+
+.viewer-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cccccc;
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.product-card {
+    overflow: hidden;
+}

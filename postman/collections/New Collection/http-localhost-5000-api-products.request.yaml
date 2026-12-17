@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://localhost:5000/api/products
+description: ""
+url: http://localhost:5000/api/products
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Ceramic Coffee Mug\",\r
+
+    \    \"price\": 399,\r
+
+    \    \"category\": \"Home Decor\",\r
+
+    \    \"image\": \"https://placehold.co/600x400?text=Ceramic+Coffee+Mug\",\r
+
+    \    \"description\": \"Premium Ceramic Coffee Mug\",\r
+
+    \    \"stock\": 20\r
+
+    }"
+order: 1000

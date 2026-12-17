@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details | ShopEase</title>
+
+    <!-- Three.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./node_modules/three/build/three.module.js",
+            "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .navbar {
+            height: 75px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #252525;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #999;
+        }
+
+        .back-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #aaa;
+        }
+
+        .product-container {
+            max-width: 1200px;
+            margin: 65px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        #viewer {
+            width: 100%;
+            height: 520px;
+            background: radial-gradient(circle, #292929, #101010);
+            border: 1px solid #292929;
+            border-radius: 22px;
+            overflow: hidden;
+        }
+
+        #viewer canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        .product-details {
+            padding: 20px 0;
+        }
+
+        .category {
+            color: #999;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .product-details h1 {
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .detail-line {
+            border-top: 1px solid #292929;
+            padding: 17px 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .detail-line span:first-child {
+            color: #888;
+        }
+
+        .detail-line span:last-child {
+            color: #eee;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .cart-button {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 30px;
+            background: #fff;
+            color: #000;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cart-button:hover:not(:disabled) {
+            background: #ccc;
+            transform: translateY(-2px);
+        }
+
+        .cart-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .store-button {
+            padding: 16px 22px;
+            border: 1px solid #555;
+            border-radius: 30px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .store-button:hover {
+            background: #222;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+            border-top: 1px solid #252525;
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin: 35px auto;
+            }
+
+            #viewer {
+                height: 400px;
+            }
+
+            .product-details {
+                padding: 0 5px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            #viewer {
+                height: 330px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            Shop<span>Ease.</span>
+        </div>
+
+        <a href="index.html" class="back-link">
+            ← Back to Store
+        </a>
+    </nav>
+
+    <!-- PRODUCT SECTION -->
+    <main class="product-container">
+
+        <!-- 3D MODEL -->
+        <div id="viewer"></div>
+
+        <!-- PRODUCT INFORMATION -->
+        <section class="product-details">
+
+            <p class="category" id="product-category">
+                Loading...
+            </p>
+
+            <h1 id="product-name">
+                Loading Product...
+            </h1>
+
+            <p class="price" id="product-price">
+                ₹0
+            </p>
+
+            <p class="description" id="product-description">
+                Loading product details...
+            </p>
+
+            <div class="detail-line">
+                <span>Product ID</span>
+                <span id="product-id">---</span>
+            </div>
+
+            <div class="detail-line">
+                <span>Category</span>
+                <span id="detail-category">---</span>
+            </div>
+
+            <div class="detail-line">
+                <span>Availability</span>
+                <span id="product-stock">Checking...</span>
+            </div>
+
+            <div class="buttons">
+
+                <button class="cart-button" id="addToCartBtn" disabled>
+                    Loading Product...
+                </button>
+
+                <button class="store-button" onclick="window.location.href='index.html'">
+                    Back to Store
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 ShopEase. All Rights Reserved.
+    </footer>
+
+    <!-- MAIN CART JAVASCRIPT -->
+    <script src="./script.js"></script>
+
+    <!-- DYNAMIC PRODUCT DETAILS FROM MONGODB -->
+    <script>
+
+        // Unique variable name to avoid conflict with script.js
+        const PRODUCT_API_URL = "http://localhost:5000/api/products";
+
+        async function loadProductDetails() {
+
+            const params = new URLSearchParams(
+                window.location.search
+            );
+
+            const productId = Number(params.get("id"));
+
+            if (!productId) {
+                showProductError("Invalid Product ID!");
+                return;
+            }
+
+            try {
+
+                const response = await fetch(PRODUCT_API_URL);
+
+                if (!response.ok) {
+                    throw new Error("Unable to fetch products");
+                }
+
+                const products = await response.json();
+
+                const selectedProduct = products.find(
+                    product =>
+                        productModelIds[product.name] === productId
+                );
+
+                if (!selectedProduct) {
+                    showProductError("Product Not Found!");
+                    return;
+                }
+
+                // Store MongoDB product globally
+                window.selectedMongoProduct = selectedProduct;
+
+                // Update page title
+                document.title =
+                    selectedProduct.name + " | ShopEase";
+
+                // Product name
+                document.getElementById(
+                    "product-name"
+                ).textContent = selectedProduct.name;
+
+                // Product price
+                document.getElementById(
+                    "product-price"
+                ).textContent = "₹" + selectedProduct.price;
+
+                // Category
+                document.getElementById(
+                    "product-category"
+                ).textContent = selectedProduct.category;
+
+                document.getElementById(
+                    "detail-category"
+                ).textContent = selectedProduct.category;
+
+                // Product ID
+                document.getElementById(
+                    "product-id"
+                ).textContent =
+                    String(productId).padStart(3, "0");
+
+                // Description
+                document.getElementById(
+                    "product-description"
+                ).textContent =
+                    selectedProduct.description ||
+                    "No description available.";
+
+                // Stock availability
+                const stockElement =
+                    document.getElementById("product-stock");
+
+                const cartButton =
+                    document.getElementById("addToCartBtn");
+
+                if (selectedProduct.stock > 0) {
+
+                    stockElement.textContent =
+                        "In Stock (" + selectedProduct.stock + ")";
+
+                    cartButton.disabled = false;
+                    cartButton.textContent = "Add to Cart";
+
+                } else {
+
+                    stockElement.textContent = "Out of Stock";
+
+                    cartButton.disabled = true;
+                    cartButton.textContent = "Out of Stock";
+
+                }
+
+                // Notify script.js that product has loaded
+                window.dispatchEvent(
+                    new Event("mongoProductLoaded")
+                );
+
+                console.log(
+                    "MongoDB Product Loaded:",
+                    selectedProduct
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Product Details Error:",
+                    error
+                );
+
+                showProductError(
+                    "Unable to load product. Check backend server."
+                );
+
+            }
+        }
+
+        function showProductError(message) {
+
+            document.getElementById(
+                "product-name"
+            ).textContent = message;
+
+            document.getElementById(
+                "product-description"
+            ).textContent =
+                "Please return to the store and try again.";
+
+            document.getElementById(
+                "product-price"
+            ).textContent = "";
+
+            document.getElementById(
+                "product-category"
+            ).textContent = "";
+
+            document.getElementById(
+                "detail-category"
+            ).textContent = "---";
+
+            document.getElementById(
+                "product-stock"
+            ).textContent = "Unavailable";
+
+            const cartButton =
+                document.getElementById("addToCartBtn");
+
+            cartButton.disabled = true;
+            cartButton.textContent = "Unavailable";
+        }
+
+        // Load product details
+        loadProductDetails();
+
+    </script>
+
+    <!-- THREE.JS 3D VIEWER -->
+    <script type="module" src="./product-viewer.js"></script>
+
+</body>
+
+</html>

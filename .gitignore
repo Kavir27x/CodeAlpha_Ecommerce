@@ -1,0 +1,17 @@
+
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Local npm metadata
+.package-lock.json
+
+# Postman local settings
+.postman/

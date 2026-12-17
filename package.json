@@ -1,0 +1,25 @@
+{
+  "name": "codealpha_ecommerce",
+  "version": "1.0.0",
+  "description": "",
+  "main": "auth.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kavir27x/CodeAlpha_Ecommerce.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Kavir27x/CodeAlpha_Ecommerce/issues"
+  },
+  "homepage": "https://github.com/Kavir27x/CodeAlpha_Ecommerce#readme",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {}
+}

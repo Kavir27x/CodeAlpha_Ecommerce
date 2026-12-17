@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart | ShopEase</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .cart-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .cart-container h1 {
+            margin-bottom: 30px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .cart-box {
+            background: #151515;
+            padding: 25px;
+            border: 1px solid #292929;
+            border-radius: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
+            flex-wrap: wrap;
+        }
+
+        .cart-item h3 {
+            margin-bottom: 8px;
+        }
+
+        .cart-item p {
+            color: #aaa;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity-controls button {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #d93636;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            font-size: 20px;
+        }
+
+        .checkout-btn {
+            display: block;
+            text-align: center;
+            background: white;
+            color: black;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .continue-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .empty-cart {
+            color: #aaa;
+            padding: 30px 0;
+        }
+
+        @media(max-width: 750px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cart-container">
+
+        <h1>My Shopping Cart</h1>
+
+        <div class="cart-layout">
+
+            <div class="cart-box">
+                <h2>Cart Items</h2>
+                <div id="cart-items">
+                    Loading cart...
+                </div>
+
+                <a href="shop.html" class="continue-btn">
+                    ← Continue Shopping
+                </a>
+            </div>
+
+            <div class="cart-box">
+                <h2>Order Summary</h2>
+
+                <div class="cart-total-row">
+                    <span>Total Amount</span>
+                    <strong id="cart-total">₹0</strong>
+                </div>
+
+                <a href="checkout.html" class="checkout-btn">
+                    Proceed to Checkout
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

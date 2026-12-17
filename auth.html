@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Header -->
+    <header class="auth-header">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">S</span>
+            ShopEase
+        </a>
+
+        <a href="index.html" class="back-home">
+            ← Back to Store
+        </a>
+    </header>
+
+    <!-- Main Authentication Section -->
+    <main class="auth-main">
+
+        <div class="auth-intro">
+            <span class="welcome-tag">WELCOME TO SHOPEASE</span>
+            <h1>Your Shopping Journey<br>
+                <span>Starts Here.</span>
+            </h1>
+            <p>
+                Discover amazing products, enjoy great deals
+                and experience smarter shopping.
+            </p>
+
+            <div class="benefits">
+                <div>✓ Easy Shopping Experience</div>
+                <div>✓ Exclusive Product Collections</div>
+                <div>✓ Simple Order Management</div>
+            </div>
+        </div>
+
+        <!-- Login Card -->
+        <section class="auth-card">
+
+            <div class="auth-heading">
+                <h2>Welcome Back!</h2>
+                <p>Login to continue shopping with us.</p>
+            </div>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Login to Account →
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                <span>NEW TO SHOPEASE?</span>
+            </div>
+
+            <a href="#register" class="register-link">
+                Create a New Account
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Registration Section -->
+    <section class="register-section" id="register">
+
+        <div class="register-card">
+
+            <div class="auth-heading">
+                <span class="welcome-tag">JOIN OUR COMMUNITY</span>
+                <h2>Create Your Account</h2>
+                <p>Sign up and start your shopping experience.</p>
+            </div>
+
+            <form id="register-form">
+
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-password">Create Password</label>
+                    <input type="password" id="register-password" placeholder="Create a strong password" minlength="8"
+                        required>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <p class="register-note">
+                By creating an account, you agree to our
+                Terms of Service and Privacy Policy.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="auth-footer">
+        <h2>ShopEase</h2>
+        <p>Making online shopping simple and enjoyable.</p>
+        <p class="copyright">
+            © 2026 ShopEase. All rights reserved.
+        </p>
+    </footer>
+
+    <script src="auth.js"></script>
+
+</body>
+
+</html>

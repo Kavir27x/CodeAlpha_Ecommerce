@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop | ShopEase</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- THREE.JS IMPORT MAP -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./node_modules/three/build/three.module.js",
+            "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+    }
+    </script>
+
+    <style>
+        body {
+            background: #080808;
+            color: white;
+        }
+
+        .shop-heading {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .shop-heading h2 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .shop-heading p {
+            color: #aaa;
+        }
+
+        .shop-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: #111;
+            border-bottom: 1px solid #292929;
+        }
+
+        .shop-navigation a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        .shop-navigation a:hover {
+            color: #aaa;
+        }
+
+        .shop-logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .shop-content {
+            padding: 20px 7% 70px;
+        }
+
+        .product-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 25px 0 35px;
+        }
+
+        .product-controls input,
+        .product-controls select {
+            padding: 13px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: #171717;
+            color: white;
+            outline: none;
+        }
+
+        .product-controls input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .product-controls select {
+            min-width: 160px;
+        }
+
+        .shop-cart-link {
+            background: white;
+            color: black !important;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .hidden-cart-data {
+            display: none;
+        }
+
+        .product-container {
+            min-height: 200px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            border-top: 1px solid #292929;
+        }
+
+        @media (max-width: 650px) {
+            .shop-navigation {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .shop-navigation a {
+                margin-left: 10px;
+            }
+
+            .shop-heading h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="shop-navigation">
+
+        <div class="shop-logo">ShopEase.</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+
+            <a href="cart.html" class="shop-cart-link">
+                🛒 Cart <span id="cart-count">0</span>
+            </a>
+        </nav>
+
+        <div class="user-section">
+            <span id="user-name">Welcome!</span>
+            <button id="logout-btn" type="button">Logout</button>
+        </div>
+
+    </header>
+
+    <section class="shop-heading">
+        <h2>Explore Our Collection</h2>
+        <p>Discover products you'll love.</p>
+    </section>
+
+    <main class="shop-content">
+
+        <h2>All Products</h2>
+
+        <div class="product-controls">
+
+            <input type="text" id="search-input" placeholder="Search products..." autocomplete="off">
+
+            <select id="category-filter">
+                <option value="all">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Home Decor">Home Decor</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Accessories">Accessories</option>
+            </select>
+
+            <select id="sort-filter">
+                <option value="default">Sort By</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+            </select>
+
+        </div>
+
+        <div class="product-container" id="product-container">
+            <p>Loading products...</p>
+        </div>
+
+    </main>
+
+    <section class="hidden-cart-data">
+        <div id="cart-items"></div>
+        <span id="cart-total">0</span>
+    </section>
+
+    <footer>
+        <p>© 2026 ShopEase. All rights reserved.</p>
+    </footer>
+
+    <!-- SHOP MAIN JAVASCRIPT -->
+    <script src="./script.js?v=20261217-3" defer></script>
+
+    <!-- THREE.JS 3D VIEWER -->
+    <script type="module" src="./store-3d.js?v=20261217-5"></script>
+
+</body>
+
+</html>
