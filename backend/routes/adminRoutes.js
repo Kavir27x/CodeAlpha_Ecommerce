@@ -4,38 +4,65 @@ const router = express.Router();
 
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
+const { rateLimit } = require("express-rate-limit");
+
+// ADMIN LOGIN RATE LIMIT
+const adminLoginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many login attempts. Please try again after 15 minutes."
+    }
+});
 
 // ADMIN LOGIN
-router.post("/login", async (req, res) => {
+router.post("/login", adminLoginLimiter, async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
 
-        // Validate input
-        if (!email || !password) {
+        // INPUT VALIDATION
+        if (
+            typeof email !== "string" ||
+            typeof password !== "string" ||
+            !email.trim() ||
+            !password
+        ) {
             return res.status(400).json({
                 success: false,
-                message: "Email and password are required"
+                message: "Valid email and password are required."
             });
         }
 
-        // Get admin credentials from .env
+        if (email.length > 254 || password.length > 1024) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid login credentials format."
+            });
+        }
+
+        // GET ADMIN CREDENTIALS FROM ENV
         const adminEmail = process.env.ADMIN_EMAIL;
         const adminPasswordHash = process.env.ADMIN_PASSWORD_HASH;
         const jwtSecret = process.env.JWT_SECRET;
 
         if (!adminEmail || !adminPasswordHash || !jwtSecret) {
+            console.error("Admin authentication configuration missing.");
+
             return res.status(500).json({
                 success: false,
-                message: "Admin authentication is not configured"
+                message: "Admin authentication is not configured."
             });
         }
 
-        // Check email
+        // CHECK EMAIL
         const emailMatch =
             email.trim().toLowerCase() ===
             adminEmail.trim().toLowerCase();
 
-        // Compare password with bcrypt hash
+        // CHECK PASSWORD
         const passwordMatch = await bcrypt.compare(
             password,
             adminPasswordHash
@@ -44,11 +71,11 @@ router.post("/login", async (req, res) => {
         if (!emailMatch || !passwordMatch) {
             return res.status(401).json({
                 success: false,
-                message: "Invalid admin email or password"
+                message: "Invalid admin email or password."
             });
         }
 
-        // Generate JWT token
+        // GENERATE JWT TOKEN
         const token = jwt.sign(
             {
                 email: adminEmail,
@@ -56,11 +83,12 @@ router.post("/login", async (req, res) => {
             },
             jwtSecret,
             {
+                algorithm: "HS256",
                 expiresIn: "1d"
             }
         );
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: "Admin login successful!",
             token: token,
@@ -73,9 +101,9 @@ router.post("/login", async (req, res) => {
     } catch (error) {
         console.error("Admin Login Error:", error.message);
 
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
-            message: "Admin login failed"
+            message: "Admin login failed."
         });
     }
 });
